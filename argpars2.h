@@ -42,7 +42,7 @@ struct S_ArgLimit{
 	unsigned short m_dataLength; /* how many elements there are (like the size of a string), */
 	unsigned short m_type;       /* uses E_ArgLimitType enum                                 */	
 };
-/* todo : create helper functions like void Arg_create_uint_limit(struct S_ArgLimit *out_arg_limit,unsigned int limit)  ... */
+
 
 
 struct S_ArgValidator{ 
@@ -81,6 +81,86 @@ bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[]); /* retuns
 void Print_help_all(struct S_ArgsInfo *args_info); /*argsinfo is a list, so we can print all help text in the list*/
 void Print_help(struct S_ArgsInfo *args_info) ;    /* will print detailed help for only one arg */
 
-/* todo: create helper functions like void Arg_add_uint_writeback(struct S_ArgLimit *out_arg_limit,unsigned int *writeback) that allow users to easily set Finish_parsing functions and the data for it. */ 
+
+/* limit helpers */
+
+#ifndef ARGCONF_NO_NORMAL_TYPE_HELPERS
+
+void Arg_create_ulong_limit (struct S_ArgLimit *out_arg_limit, unsigned long  limit);
+void Arg_create_uint_limit  (struct S_ArgLimit *out_arg_limit, unsigned int   limit);
+void Arg_create_ushort_limit(struct S_ArgLimit *out_arg_limit, unsigned short limit);
+void Arg_create_uchar_limit (struct S_ArgLimit *out_arg_limit, unsigned char  limit);
+
+void Arg_create_long_limit  (struct S_ArgLimit *out_arg_limit, long           limit);
+void Arg_create_int_limit   (struct S_ArgLimit *out_arg_limit, int            limit);
+void Arg_create_short_limit (struct S_ArgLimit *out_arg_limit, short          limit);
+void Arg_create_char_limit  (struct S_ArgLimit *out_arg_limit, char           limit);
+#endif
+
+#ifdef ARGCONF_USE_INT_H
+void Arg_create_uint32_limit(struct S_ArgLimit *out_arg_limit, uint32 limit);
+void Arg_create_uint16_limit(struct S_ArgLimit *out_arg_limit, uint16 limit);
+void Arg_create_uint8_limit (struct S_ArgLimit *out_arg_limit, uint8  limit);
+
+void Arg_create_int32_limit (struct S_ArgLimit *out_arg_limit, int32  limit);
+void Arg_create_int16_limit (struct S_ArgLimit *out_arg_limit, int16  limit);
+void Arg_create_int8_limit  (struct S_ArgLimit *out_arg_limit, int8   limit);
+#endif
+
+
+/* writeback helpers*/
+
+
+#ifndef ARGCONF_NO_NORMAL_TYPE_HELPERS
+
+void Arg_add_ulong_writeback (struct S_ArgLimit *out_arg_limit, unsigned long  *writeback);
+void Arg_add_uint_writeback  (struct S_ArgLimit *out_arg_limit, unsigned int   *writeback);
+void Arg_add_ushort_writeback(struct S_ArgLimit *out_arg_limit, unsigned short *writeback);
+void Arg_add_uchar_writeback (struct S_ArgLimit *out_arg_limit, unsigned char  *writeback);
+
+void Arg_add_long_writeback  (struct S_ArgLimit *out_arg_limit, long           *writeback);
+void Arg_add_int_writeback   (struct S_ArgLimit *out_arg_limit, int            *writeback);
+void Arg_add_short_writeback (struct S_ArgLimit *out_arg_limit, short          *writeback);
+void Arg_add_char_writeback  (struct S_ArgLimit *out_arg_limit, char           *writeback);
+#endif
+
+#ifdef ARGCONF_USE_INT_H
+void Arg_add_uint32_writeback(struct S_ArgLimit *out_arg_limit,uint32 *writeback);
+void Arg_add_uint16_writeback(struct S_ArgLimit *out_arg_limit,uint16 *writeback);
+void Arg_add_uint8_writeback (struct S_ArgLimit *out_arg_limit,uint8  *writeback);
+
+void Arg_add_int32_writeback (struct S_ArgLimit *out_arg_limit,int32  *writeback);
+void Arg_add_int16_writeback (struct S_ArgLimit *out_arg_limit,int16  *writeback);
+void Arg_add_int8_writeback  (struct S_ArgLimit *out_arg_limit,int8   *writeback);
+#endif
+
+
+/* m_Limit_printer implementations */
+void Limit_printer_numbers_l(char *data, unsigned short data_size, unsigned short data_length); /* for numbers of type long or smaller */
+
+
+/* m_Validator implementations*/
+bool Validator_number_smaller_than   (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
+bool Validator_number_bigger_than    (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
+bool Validator_number_non_zero       (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
+bool Validator_stringlen_bigger_than (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
+bool Validator_stringlen_shorter_than(unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
+
+/* todo: maybe only implement those if my custom cross platform fs lib is included?
+bool Validator_number_is_dir      (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit *//* <-may be null*//*, char *errorstring);
+bool Validator_number_is_file     (unsigned short start, unsigned char length, char *argv[], struct S_ArgLimit *arg_limit *//* <-may be null*//*, char *errorstring);
+*/
+
+
+/* m_Finish_parsing implementations*/
+bool Finish_parsing_number_writeback_char (struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]);
+bool Finish_parsing_number_writeback_short(struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]);
+bool Finish_parsing_number_writeback_long (struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]);
+
+#ifdef ARGCONF_USE_INT_H
+bool Finish_parsing_number_writeback_int8 (struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]); 
+bool Finish_parsing_number_writeback_int16(struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]); 
+bool Finish_parsing_number_writeback_int32(struct S_ArgsInfo *arg_info, unsigned short start, unsigned char length, char *argv[]); 
+#endif
 
 #endif
