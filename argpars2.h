@@ -15,6 +15,10 @@
 /* will be incremented with every breaking change. the plan is to never change it after it goes to version 1 for the release*/
 #define ARGPARSE2_VERION_MAJOR 0
 
+/* honestly I will never use them, but I will update them after the first release */
+#define ARGPARSE2_VERION_MINOR 0
+#define ARGPARSE2_VERION_PATCH 0
+
 #ifdef ARGCONF_HAS_BOOL_IMPLEMENTATION
 #include ARGCONF_BOOL_DEFINITION_HEADER
 #else
