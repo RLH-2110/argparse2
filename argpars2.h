@@ -11,7 +11,6 @@
 */
 
 #include "argpconf.h"
-#include <stdarg.h>
 
 #ifdef ARGCONF_HAS_BOOL_IMPLEMENTATION
 #include ARGCONF_BOOL_DEFINITION_HEADER
