@@ -1,28 +1,37 @@
 import os
+import sys
 
-todoPaths = [os.path.abspath("..")];
-wrongFiles = 0;
+todoPaths = [ os.path.abspath(os.path.join(os.path.dirname(__file__), "..")) ];
 hits = 0;
-currentPath = ""
-root = todoPaths[0] + "/"
-relativePath = ""
+currentPath = "";
+ignoreGit = False;
+
+if len(sys.argv) > 1: 
+
+    if sys.argv[1].lower() == "-ignore-git" or sys.argv[1].lower() == "-i":
+        ignoreGit = True;
 
 print("\n");
 
 while (len(todoPaths) > 0):
     
+ 
+
     if os.path.isdir(todoPaths[0]):
-        currentPath = todoPaths[0] + "/";
+        currentPath = todoPaths[0];
+
+    name = os.path.split(todoPaths[0])[1].split(".")
     
-    name =  os.path.split(todoPaths[0])[1].split(".")
-    
-    #print("current file: {0}\n".format(os.path.split(todoPaths[0])[1]));
-    if (currentPath != root):
-        relativePath = todoPaths[0].split(root)[1];
-    else:
-        relativePath = ".."
-    
-    if len(name[0]) > 8 or len(name[0]) == 0:
+    # print("--------------------------------");
+    # print("name: {0}".format(name));
+    # print("current path: {0}".format(currentPath));
+
+    if (ignoreGit == True and os.path.split(todoPaths[0])[1] == ".git"):
+        print("ignoring incomplient .git ...");
+        todoPaths.pop(0);
+        continue;
+
+    if len(name[0]) > 8 or len(name[0]) == 0 or len(name) > 2:
         print("{0} is not a valid filename in DOS!".format(os.path.split(todoPaths[0])[1]));
         hits = hits + 1
     else:
@@ -31,23 +40,24 @@ while (len(todoPaths) > 0):
                 print("{0} is not a valid filename in DOS!".format(os.path.split(todoPaths[0])[1]));
                 hits = hits + 1
     
-    firstFilenameChar = os.path.split(todoPaths[0])[1][0]
-    if os.path.isdir(todoPaths[0]) and firstFilenameChar != ".":
-        #print ("{0} is a directory and it does not start with .!".format(todoPaths[0]));
+    if os.path.isdir(todoPaths[0]):
+        #print ("{0} is a directory".format(todoPaths[0]));
         
         newDirs = os.listdir(currentPath);
         
         i = 0;
         while (i < len(newDirs)):
-            newDirs[i] = currentPath + newDirs[i];
+            newDirs[i] = os.path.join(currentPath, newDirs[i]);
             i = i + 1
             
-        # print(newDirs)
+        # print("newDirs: {0}\n".format(newDirs));
         todoPaths.extend(newDirs); # append the result of the file
     
     todoPaths.pop(0);
 
 if (hits == 0):
-    print("All files are compatible with MS-DOS!");
+    print("All files and dirs are compatible with MS-DOS!\nInvalid characers are not checked.");
+    sys.exit(0);
 else:
-    print("\n{0} files are not compatible with MS-DOS".format(hits));
+    print("\n{0} files and dirs are not compatible with MS-DOS\nInvalid characers are not checked.".format(hits));
+    sys.exit(1);
