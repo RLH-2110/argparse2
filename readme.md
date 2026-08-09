@@ -1,6 +1,7 @@
 # Argparse 2
 This is still in development, I will finish the README later.  
-  
+The project is non-functional as of yet.  
+    
 This is just some sort of library, I will use to replace my old argparse library.  
 Only 3 files will be required, **argpars2.c**, **argpars2.h** and **argpconf.h**  
   

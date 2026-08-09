@@ -14,11 +14,11 @@
 
 /*will be incremented with every breaking change. the plan is to never change it
 after it goes to version 1 for the release*/
-#define ARGPARSE2_VERION_MAJOR 0
+#define ARGPARSE2_VERSION_MAJOR 0
 
 /*honestly I will never use them, but I will update them after the first release*/
-#define ARGPARSE2_VERION_MINOR 0
-#define ARGPARSE2_VERION_PATCH 0
+#define ARGPARSE2_VERSION_MINOR 0
+#define ARGPARSE2_VERSION_PATCH 0
 
 #ifdef ARGCONF_HAS_BOOL_IMPLEMENTATION
 #include ARGCONF_BOOL_DEFINITION_HEADER
@@ -133,7 +133,11 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
                 ); 
 
 /* adds an argument to a linked list of arguments. 
-parrent can point at any part of the linked list. it will only overwrite null!*/
+parrent can point at any part of the linked list. it will only overwrite null!
+you are expected to not fuck up with out_arg_info_child, if you make loops,
+its your fault. just try not to build weird loops by adding an already existing
+part of the linked list to the end of the linked list.
+*/
 void add_arg(struct S_ArgsInfo *out_arg_info_parrent, 
              struct S_ArgsInfo *out_arg_info_child
              );
@@ -141,7 +145,8 @@ void add_arg(struct S_ArgsInfo *out_arg_info_parrent,
 
 /* notes: repeated args are undefined but will overwrite. 
 parameters are seperated by space*/
-/* retuns false if any m_Validator or any m_Finish_parsing calls fail. otherwhise returns true*/
+/* retuns false if any m_Validator or any m_Finish_parsing calls fail. 
+otherwhise returns true*/
 bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[]);
 
 

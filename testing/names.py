@@ -66,9 +66,9 @@ while (len(todoPaths) > 0):
 
 if (hits == 0):
     print("All files and dirs are compatible with MS-DOS!" +
-          "\nInvalid characers are not checked.");
+          "\nInvalid characters are not checked.");
     sys.exit(0);
 else:
     print("\n{0} files and dirs are not compatible with MS-DOS\n" +
-          "Invalid characers are not checked.".format(hits));
+          "Invalid characters are not checked.".format(hits));
     sys.exit(1);

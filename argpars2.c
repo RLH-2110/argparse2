@@ -11,7 +11,7 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
                  char *help_text_detailed /* <-may be null*/, 
                  unsigned short validator_count, 
                  struct S_ArgValidator *validators
-                 );
+                 )
 
 {
 
@@ -22,7 +22,7 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
         help_text == 0    
        )
     {
-        puts("Specify_arg NULL error!")
+        puts("Specify_arg NULL error!");
         return;
     }
     #endif
@@ -53,7 +53,11 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
 
 
 /* adds an argument to a linked list of arguments. 
-parrent can point at any part of the linked list. it will only overwrite null!*/
+parrent can point at any part of the linked list. it will only overwrite null!
+you are expected to not fuck up with out_arg_info_child, if you make loops,
+its your fault. just try not to build weird loops by adding an already existing
+part of the linked list to the end of the linked list.
+*/
 void add_arg(struct S_ArgsInfo *out_arg_info_parrent, 
             struct S_ArgsInfo *out_arg_info_child
             )
@@ -62,7 +66,7 @@ void add_arg(struct S_ArgsInfo *out_arg_info_parrent,
     #ifndef ARGCONF_SKIP_NULL_CHECKS
     if (out_arg_info_parrent == 0)
     {
-        puts("add_arg NULL error!")
+        puts("add_arg NULL error!");
         return;
     }
     #endif
