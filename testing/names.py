@@ -31,13 +31,22 @@ while (len(todoPaths) > 0):
         todoPaths.pop(0);
         continue;
 
+    if (ignoreGit == True and os.path.split(todoPaths[0])[1] == ".gitignore"):
+        print("ignoring incomplient .gitignore ...");
+        todoPaths.pop(0);
+        continue;
+
     if len(name[0]) > 8 or len(name[0]) == 0 or len(name) > 2:
-        print("{0} is not a valid filename in DOS!".format(os.path.split(todoPaths[0])[1]));
+        print("{0} is not a valid filename in DOS!"
+                                     .format(os.path.split(todoPaths[0])[1]));
+
         hits = hits + 1
     else:
         if len(name) == 2:
             if len(name[1]) > 3:
-                print("{0} is not a valid filename in DOS!".format(os.path.split(todoPaths[0])[1]));
+                print("{0} is not a valid filename in DOS!"
+                                     .format(os.path.split(todoPaths[0])[1]));
+
                 hits = hits + 1
     
     if os.path.isdir(todoPaths[0]):
@@ -56,8 +65,10 @@ while (len(todoPaths) > 0):
     todoPaths.pop(0);
 
 if (hits == 0):
-    print("All files and dirs are compatible with MS-DOS!\nInvalid characers are not checked.");
+    print("All files and dirs are compatible with MS-DOS!" +
+          "\nInvalid characers are not checked.");
     sys.exit(0);
 else:
-    print("\n{0} files and dirs are not compatible with MS-DOS\nInvalid characers are not checked.".format(hits));
+    print("\n{0} files and dirs are not compatible with MS-DOS\n" +
+          "Invalid characers are not checked.".format(hits));
     sys.exit(1);
