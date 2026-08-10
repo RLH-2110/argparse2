@@ -83,8 +83,7 @@ struct S_ArgsInfo{
     /* may only be null if m_validatorCount is zero */
     struct S_ArgValidator *m_validators;
 
-    /* may be null to show the end of the list.
-     may be overwritten later to shorten the list for already parsed arguments*/
+    /* may be null to show the end of the list. */
     struct S_ArgsInfo *m_nextArgsinfo;   
 
     /* may be null, can be used by m_Finish_parsing to write data anywhere, 
@@ -101,7 +100,7 @@ struct S_ArgsInfo{
                                          
 
     char *m_argName;
-    char *m_shorthand;           /* may be null */
+    char *m_shorthand;        /* may be null, must be shorter than  m_argName*/
     char *m_helpText;
     char *m_helpTextDetailed;    /* may be set to m_helpText, but never null */
     unsigned short m_validatorCount;
@@ -143,8 +142,8 @@ void add_arg(struct S_ArgsInfo *out_arg_info_parrent,
              );
 
 
-/* notes: repeated args are undefined but will overwrite. 
-parameters are seperated by space*/
+/* notes: repeated args will call m_Finish_parsing multiple times, likely 
+loeading to overwrites to occur, so likely only the last param will count*/
 /* retuns false if any m_Validator or any m_Finish_parsing calls fail. 
 otherwhise returns true*/
 bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[]);
