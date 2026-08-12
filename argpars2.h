@@ -68,8 +68,9 @@ struct S_ArgLimit{
 
 
 struct S_ArgValidator{ 
-    struct S_ArgLimit m_argLimit; /* may be null */
+    struct S_ArgLimit *m_argLimit; /* may be null */
 
+    /* start = index in argv. lenght = how many params there are*/
     bool (*m_Validator)
          (unsigned short start, unsigned char length, 
              char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/,
@@ -81,7 +82,7 @@ struct S_ArgValidator{
 
 struct S_ArgsInfo{
     /* may only be null if m_validatorCount is zero */
-    struct S_ArgValidator *m_validators;
+    struct S_ArgValidator **m_validators;
 
     /* may be null to show the end of the list. */
     struct S_ArgsInfo *m_nextArgsinfo;   
@@ -128,7 +129,7 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
                 unsigned char param_count, char* help_text, 
                 char *help_text_detailed /* <-may be null*/,
                 unsigned short validator_count, 
-                struct S_ArgValidator *validators
+                struct S_ArgValidator **validators
                 ); 
 
 /* adds an argument to a linked list of arguments. 
@@ -146,7 +147,7 @@ void add_arg(struct S_ArgsInfo *out_arg_info_parrent,
 loeading to overwrites to occur, so likely only the last param will count*/
 /* retuns false if any m_Validator or any m_Finish_parsing calls fail. 
 otherwhise returns true*/
-bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[]);
+bool Parse_args(struct S_ArgsInfo *args_info, unsigned int argc, char *argv[]);
 
 
 /*argsinfo is a list, so we can print all help text in the list*/
@@ -241,6 +242,9 @@ bool Validator_number_is_file     (unsigned short start, unsigned char length,
  char *argv[], struct S_ArgLimit *arg_limit *//* <-may be null*//*, char *errorstring);
 */
 
+/* checks that a paremeter doesnt start with an underscore */
+bool Validator_dont_start_underscore(unsigned short start, unsigned char length,
+ char *argv[], struct S_ArgLimit *arg_limit /* <-may be null*/, char *errorstring);
 
 /* ## m_Finish_parsing implementations ##*/
 bool Finish_parsing_number_writeback_char (struct S_ArgsInfo *arg_info,

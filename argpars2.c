@@ -11,7 +11,7 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
                  unsigned char param_count, char* help_text, 
                  char *help_text_detailed /* <-may be null*/, 
                  unsigned short validator_count, 
-                 struct S_ArgValidator *validators
+                 struct S_ArgValidator *validators[]
                  )
 
 {
@@ -19,8 +19,8 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
     #ifndef ARGCONF_SKIP_NULL_CHECKS
     if (
         out_arg_info == 0 ||
-        arg_name == 0     ||
-        help_text == 0    
+        arg_name     == 0 ||
+        help_text    == 0    
        )
     {
         puts("Specify_arg NULL error!");
@@ -78,6 +78,46 @@ void add_arg(struct S_ArgsInfo *out_arg_info_parrent,
     out_arg_info_parrent->m_nextArgsinfo = out_arg_info_child;
 }
 
+/*internal function to handle found arguments*/
+bool Handle_found_arg(
+    unsigned int argc,char *argv[],struct S_ArgsInfo *args_info, 
+    size_t argv_index
+    )
+{
+    unsigned char length;
+    size_t i;
+    bool return_value;
+
+    length = args_info->m_paramCount;
+
+    /* bounds check */
+    if (argv_index+length >= argc){
+        puts("Error: not enough arguments!");
+        Print_help(args_info);
+        return false;
+    }
+
+
+    /* execute validators */
+    for (i = 0; i < args_info->m_validatorCount; i++){
+        return_value = args_info->m_validators[i]->m_Validator
+        (
+            argv_index, length, argv, 
+            args_info->m_validators[i]->m_argLimit,
+            args_info->m_validators[i]->m_errorString
+        );
+        if (return_value == false)
+            return false;
+    }
+
+    /* execute finish function */
+    if (args_info->m_Finish_parsing != 0){
+        return args_info->m_Finish_parsing(args_info, argv_index, length, argv);
+    } 
+
+    return true;
+}
+
 enum E_ArgvParseState{
     ARG_PARSE_STATE_SETUP,
     ARG_PARSE_STATE_STRCMP,
@@ -86,7 +126,7 @@ enum E_ArgvParseState{
 };
 
 
-bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[])
+bool Parse_args(struct S_ArgsInfo *args_info, unsigned int argc, char *argv[])
 {
     #ifndef ARGCONF_SKIP_NULL_CHECKS
     if (args_info == 0) 
@@ -105,6 +145,7 @@ bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[])
     size_t argsinfo_str_length_shorthand;
     bool shorthand_fail;
     enum E_ArgvParseState state;
+    bool return_value;
 
     argv_index = 1;
     str_index = 0;
@@ -219,8 +260,9 @@ bool Parse_args(struct S_ArgsInfo *args_info, int argc, char *argv[])
 
             case ARG_PARSE_STATE_FOUND_ARG:
 
-                bool todo = 
-            Todo_handle_params_and_validations_and_writeback(/*todo specify*/);
+                return_value = Handle_found_arg(argc,argv,args_info,argv_index);
+                if (return_value == false)
+                    return false;
 
                 str_index = 0;
                 argv_index++;

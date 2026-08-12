@@ -22,4 +22,5 @@ all dirs and files except the .git directory and the .gitignore file,
 every file will follow the 8.3 filename standard.  
 An 80 characters per line limit is targeted, but will occasionally be broken.  
 
+documentation for the functions will be in docs/funcdoc.md and docs/stucdoc.md  
 
