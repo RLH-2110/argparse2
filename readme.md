@@ -5,8 +5,9 @@ The project is non-functional as of yet.
 This is just some sort of library, I will use to replace my old argparse library.  
 Only 3 files will be required, **argpars2.c**, **argpars2.h** and **argpconf.h**  
   
-The goal is a system where args are specified by the main program, configured  
-via multiple structs and functions.  
+The goal is a system where args are specified by the main program, configured 
+via multiple structs and functions. it is also intented to not allocate any 
+memory, only using the stack.  
   
 Once everything is defined, all argument parsing, validating and writing to  
 variables will be handled by just one function call.  
@@ -23,4 +24,6 @@ every file will follow the 8.3 filename standard.
 An 80 characters per line limit is targeted, but will occasionally be broken.  
 
 documentation for the functions will be in docs/funcdoc.md and docs/stucdoc.md  
+
+optional 'libraries' are in optlibs/ and are mainly used for testing.
 

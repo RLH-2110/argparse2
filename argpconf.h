@@ -1,6 +1,6 @@
 
 /* where int.h is located (other own library) */
-#define ARGCONF_INT_H_PATH "int.h"   
+#define ARGCONF_INT_H_PATH "optlibs/int.h"   
 
 /* tries to include "../int.h" */
 /* #define ARGCONF_USE_INT_H;              */      

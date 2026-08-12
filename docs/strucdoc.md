@@ -5,7 +5,7 @@
 ```c
 struct S_ArgsInfo{
     /* may only be null if m_validatorCount is zero */
-    struct S_ArgValidator *m_validators;
+    struct S_ArgValidator **m_validators;
 
     /* may be null to show the end of the list. */
     struct S_ArgsInfo *m_nextArgsinfo;   
@@ -36,9 +36,12 @@ struct S_ArgsInfo{
     bool m_defaultArg;
 };
 ```
+todo
 
 ## S_ArgValidator
 
+todo
+
 ## S_ArgLimit
 
-
+todo

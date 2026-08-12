@@ -17,6 +17,7 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
 {
 
     #ifndef ARGCONF_SKIP_NULL_CHECKS
+    size_t i;
     if (
         out_arg_info == 0 ||
         arg_name     == 0 ||
@@ -25,6 +26,17 @@ void Specify_arg(struct S_ArgsInfo *out_arg_info, bool default_arg,
     {
         puts("Specify_arg NULL error!");
         return;
+    }
+
+    if (validators == 0 && validator_count != 0){
+        puts("Specify_arg Validator is null despite validator_count set!");
+        return;
+    }
+    for (i = 0; i < validator_count;i++){
+        if (validators[i] == 0){
+            puts("Specify_arg Validator in list is null!");
+            return;
+        }
     }
     #endif
 
@@ -284,3 +296,36 @@ bool Parse_args(struct S_ArgsInfo *args_info, unsigned int argc, char *argv[])
     return true;
 }
 
+
+/*argsinfo is a list, so we can print all help text in the list*/
+void Print_help_all(struct S_ArgsInfo *args_info){
+
+    #ifndef ARGCONF_SKIP_NULL_CHECKS
+    if (args_info == 0)
+    {
+        puts("Print_help_all NULL error!");
+        return;
+    }
+    #endif
+
+    while (args_info != 0){
+        puts("usage:");
+        puts(args_info->m_helpText);
+        args_info = args_info->m_nextArgsinfo;
+    }
+}
+
+/* will print detailed help for only one arg */
+void Print_help(struct S_ArgsInfo *args_info){
+
+    #ifndef ARGCONF_SKIP_NULL_CHECKS
+    if (args_info == 0)
+    {
+        puts("Print_help NULL error!");
+        return;
+    }
+    #endif
+
+    puts("usage:");
+    puts(args_info->m_helpTextDetailed);
+} 
