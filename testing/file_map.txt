@@ -1,0 +1,18 @@
+file names cant 1 to 1 match function names due to 8.3 filename restriction.
+here is a map of the function names to their test files.
+
+** api **
+
+** helpers **
+Limit_printer_numbers_l     -> unit/helpers/limPriNL.c
+Limit_printer_numbers_ul    -> unit/helpers/limPriNL.c
+Arg_create_*_limit          -> unit/helpers/ArCrILim.c
+
+Validator_*                 -> unit/helpers/Validate.c
+
+** internal **
+
+Handle_copy_string          -> unit/interna/HanCpySt.c
+ 
+
+

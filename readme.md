@@ -27,3 +27,6 @@ documentation for the functions will be in docs/funcdoc.md and docs/stucdoc.md
 
 optional 'libraries' are in optlibs/ and are mainly used for testing.
 
+
+Assumption made in this library:
+1. A byte is 8 bits

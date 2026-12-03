@@ -1,0 +1,54 @@
+todo written by claude on 2026.11.02
+
+TODO: argpars2 tests (simplest -> hardest)
+
+TIER 1: no structs needed, just raw buffers/strings
+[X] Handle_copy_string
+[X] Limit_printer_numbers_l                      
+[X] Limit_printer_numbers_ul                     
+
+TIER 2: one S_ArgLimit (or none) plus an argv array
+[X] Arg_create_uchar_limit                       
+[X] Arg_create_char_limit                        
+[X] Arg_create_ushort_limit                      
+[X] Arg_create_short_limit                       
+[X] Arg_create_uint_limit                        
+[X] Arg_create_int_limit                         
+[X] Arg_create_ulong_limit                       
+[X] Arg_create_long_limit                        
+[X] Arg_create_uint8/16/32_limit                 
+[X] Arg_create_int8/16/32_limit                  
+[ ] Validator_dont_start_underscore              [decl only]
+[ ] Validator_number_non_zero                    [decl only]
+[ ] Validator_number_smaller_than                [decl only]
+[ ] Validator_number_bigger_than                 [decl only]
+[ ] Validator_stringlen_shorter_than             [decl only]
+[ ] Validator_stringlen_bigger_than              [decl only]
+[ ] Arg_convert_data_to_l
+[ ] Arg_convert_data_to_ul
+
+TIER 3: a single S_ArgsInfo
+[ ] Specify_arg  (start with validator_count = 0, then add validators)
+[ ] Print_help
+[ ] Arg_add_long_writeback
+[ ] Arg_add_char/short/int_writeback             [decl only]
+[ ] Arg_add_ulong/uint/ushort/uchar_writeback    [decl only]
+[ ] Arg_add_int8/16/32 + uint8/16/32_writeback   [decl only, ARGCONF_USE_INT_H]
+
+TIER 4: S_ArgsInfo plus writeback target plus argv
+[ ] Finish_parsing_number_writeback_long
+[ ] Finish_parsing_number_writeback_char         [decl only]
+[ ] Finish_parsing_number_writeback_short        [decl only]
+[ ] Finish_parsing_number_writeback_int          [decl only]
+[ ] Finish_parsing_number_writeback_int8/16/32   [decl only, ARGCONF_USE_INT_H]
+
+TIER 5: a linked list of S_ArgsInfo
+[ ] add_arg
+[ ] Print_help_all
+
+TIER 6: many structs wired together, many branches
+[ ] Print_errorstring  (ArgsInfo + ArgLimit + argv + every % format)
+[ ] Handle_found_arg   (ArgsInfo with validators + finish fn + bounds check)
+
+TIER 7: the final boss
+[ ] Parse_args  (full list, shorthand/full name matching state machine)
